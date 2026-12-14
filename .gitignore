@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.env
+.env.*
+points/
+*.npy
+*.npz
+*.pt
+*.pth
+*.zip
+*.mp4
+*.avi
+annotations.tsv
