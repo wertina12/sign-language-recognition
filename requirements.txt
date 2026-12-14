@@ -1,0 +1,6 @@
+numpy>=1.26,<2
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+torch>=2.2,<3
+scikit-learn>=1.4,<2
+Pillow>=10,<13
