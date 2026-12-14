@@ -15,7 +15,9 @@ A collaborative student project exploring real-time recognition of Russian manua
 
 ## Dataset and evaluation
 
-The supplied prepared dataset contains 3,847 sequences across 34 classes (33 letters and a `no_event` class).
+This project uses [Bukva: Russian Sign Language Alphabet Dataset](https://github.com/ai-forever/bukva) as its reported data source.
+
+The original Bukva release documents 3,757 videos (3,097 training and 660 test videos). The local prepared dataset supplied with this student project contains 3,847 sequences across 34 classes (33 letters and a `no_event` class). These counts differ from the original release; the exact provenance of the additional samples and the local split has not yet been reconciled. The table below describes the local prepared dataset, not the official Bukva benchmark.
 
 | Split | Sequences |
 |---|---:|
@@ -47,7 +49,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Training requires a licensed dataset of labelled videos and a TSV annotation file with `attachment_id`, `text`, `user_id` and `train` columns. Run the commands from the repository root:
+Download the data from the official [Bukva repository](https://github.com/ai-forever/bukva#downloads) and review its [specific license terms](https://github.com/ai-forever/bukva/blob/main/license/en_us.pdf) before use. To reproduce the local experimental dataset exactly, the corresponding local annotations and any additional samples are also required. Training requires labelled videos and a TSV annotation file with `attachment_id`, `text`, `user_id` and `train` columns. Run the commands from the repository root:
 
 ```bash
 python extract_hands.py path/to/videos
@@ -72,6 +74,12 @@ Press Space to toggle mirrored input, or Q/Esc to exit. The current demo interfa
 - The current detector tracks one hand; missing detections and ambiguous gestures can affect predictions.
 - Dataset files and trained weights are excluded pending confirmation of redistribution rights. The original annotation file is not included in the supplied archive.
 - The diagnostic script aggregates all partitions for exploratory analysis; its findings should not be used to tune a model while claiming an untouched test set.
+
+## Dataset attribution
+
+Karina Kvanchiani, Petr Surovtsev, Alexander Nagaev, Elizaveta Petrova and Alexander Kapitanov (2024). *Bukva: Russian Sign Language Alphabet*. [arXiv:2410.08675](https://arxiv.org/abs/2410.08675).
+
+The dataset authors describe their license as a variant of CC BY-SA 4.0; refer to the [actual license document](https://github.com/ai-forever/bukva/blob/main/license/en_us.pdf) for specific conditions. This repository does not redistribute the dataset or model weights and does not claim ownership of the original data.
 
 ## Authors
 
